@@ -38,12 +38,17 @@ public class InputParser {
                         currIndex = chIndex + 1;
                         continue;
                     }
+                    double d = Double.parseDouble(str.substring(currIndex, chIndex));
+                    numbers.add(d);
+                    currIndex = chIndex + 1;
+                    continue;
                 }
 
                 characters.add(str.charAt(chIndex));
 
                 // Find next character
                 chIndex = getIndexOfCh(str, currIndex);
+                if (chIndex < 0) continue;
 
                 // Parse the digit
                 String digitStr = str.substring(currIndex, chIndex);
@@ -51,8 +56,8 @@ public class InputParser {
                 double digit = Double.parseDouble(digitStr);
                 numbers.add(digit);
                 
-                currIndex = chIndex + 1;
-            } while (currIndex < len || chIndex >= 0);
+                currIndex = (chIndex >= 0) ? chIndex + 1 : currIndex + 1;
+            } while (currIndex < len && chIndex >= 0);
 
             String last = str.substring(currIndex);
             last.trim();
@@ -73,10 +78,12 @@ public class InputParser {
 
     public int getIndexOfCh(String str, int fromIndex) {
         char ch;
+        int len = str.length() - 1;
         do {
+            if (fromIndex > len) return -1;
             ch = str.charAt(fromIndex++);
         } while (Character.isDigit(ch) || Character.isSpaceChar(ch) || ch == '.');
-
-        return fromIndex;
+        
+        return fromIndex - 1;
     }
 }
