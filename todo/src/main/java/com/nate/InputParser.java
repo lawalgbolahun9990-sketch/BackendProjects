@@ -1,7 +1,8 @@
-// Takes a String of nubers ans characters and separate  them into arrays of their type
+// Takes a String of nubers and characters and separate them into an array of their type
 package main.java.com.nate;
 
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 
 public class InputParser {
     private ArrayList<Double> numbers = new ArrayList<>();
@@ -39,19 +40,18 @@ public class InputParser {
         int chIndex = currIndex;
         int len = str.length();
 
-        // 
         try {
+            if (str.isBlank()) throw new InputMismatchException();
             do {
-                // ensures that a number comes before a character
+                // ensures that a number comes before a followin sequence of character - number
                 if (currIndex == 0){
                     chIndex = getIndexOfCh(str, chIndex);
+                    if(chIndex < 0) throw new NumberFormatException();
                     if (chIndex == 0){
-                        double leadingZero = 0;
-                        numbers.add(leadingZero);
-                        currIndex = chIndex + 1;
+                        numbers.add(0.0);
+                        currIndex = 1;
                         continue;
                     }
-
                     numbers.add(Double.parseDouble(str.substring(currIndex, chIndex)));
                     currIndex = chIndex + 1;
                     continue;
@@ -76,10 +76,10 @@ public class InputParser {
 
         } catch (NumberFormatException e) {
             clearStream();
-            throw new NumberFormatException("Invalid String");
-        } catch (NullPointerException e){
+            throw new NumberFormatException("Invalid Format");
+        }catch (InputMismatchException e){
             clearStream();
-            throw new NullPointerException("Empty String");
+            throw new InputMismatchException("Empty String");
         }
     }
 

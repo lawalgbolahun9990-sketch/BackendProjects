@@ -1,9 +1,9 @@
 package main.java.com.nate;
 
-public class TestCalculator {
+public class TestClasses {
     public static void main(String[] args) {
         InputParser parser = new InputParser();
-        parser.parseInput("2 + 2");
+        parser.parseInput("2- 5  2");
 
         double[] numbers = parser.getNumbers();
         char[] characters = parser.getCharacters();
