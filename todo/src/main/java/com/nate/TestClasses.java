@@ -5,13 +5,18 @@ import java.util.Scanner;
 public class TestClasses {
     public static void main(String[] args) {
         InputParser parser = new InputParser();
+        InputValidator validator = new InputValidator();
         parser.parseInput(getInput());
 
         double[] numbers = parser.getNumbers();
         char[] characters = parser.getCharacters();
 
         for (double num : numbers) {
-            System.out.println(num);
+            if (validator.isFraction(num)) {
+                System.out.println(num);
+            } else {
+                System.out.println((long)num);
+            }
         }
         for (char op : characters) {
             System.out.println(op);
