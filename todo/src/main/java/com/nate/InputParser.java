@@ -28,7 +28,7 @@ public class InputParser {
                 // ensures that a number comes before a followin sequence of character - number
                 if (currIndex == 0){
                     chIndex = getIndexOfCh(str, chIndex);
-                    if(chIndex < 0) throw new NumberFormatException();
+                    if(chIndex < 0) break;
                     if (chIndex == 0){
                         numbers.add(0.0);
                         currIndex = 1;
