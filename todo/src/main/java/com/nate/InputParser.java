@@ -1,22 +1,82 @@
-// Make user input organized for the Calculator class
-// by sorting and separating expressions into numbers and operators
-// that can be used for operations
+// Takes a String of nubers ans characters and separate  them into arrays of their type
 package main.java.com.nate;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
 
 public class InputParser {
-    String input;
+    String str;
 
-    InputParser(String input){
-        this.input = input;
+    InputParser(String str) {
+        this.str = str;
     }
 
-    public ArrayList<ArrayList> parseInput(String input){
-        ArrayList<Integer> numbers = new ArrayList<>();
-        ArrayList<Character> operators = new ArrayList<>();
+    // Converts a given string into an array of number and character type
+    // The relationship between a number and a character is such that
+    // a number muct come before a character except at last index
+    public ArrayList<ArrayList> parseInput() {
+        ArrayList<Double> numbers = new ArrayList<>();
+        ArrayList<Character> characters = new ArrayList<>();
 
-        return new ArrayList<>();
+        int currIndex = 0;
+        int chIndex = currIndex;
+        int len = str.length();
+        str.trim();
+
+        // 
+        try {
+            do {
+                // ensures that a number comes before a character
+                if (currIndex == 0){
+                    chIndex = getIndexOfCh(str, chIndex);
+                    if (chIndex == 0){
+                        double leadingZero = 0;
+                        numbers.add(leadingZero);
+                        currIndex = chIndex + 1;
+                        continue;
+                    }
+                }
+
+                characters.add(str.charAt(chIndex));
+
+                // Find next character
+                chIndex = getIndexOfCh(str, currIndex);
+
+                // Parse the digit
+                String digitStr = str.substring(currIndex, chIndex);
+                digitStr.trim();
+                double digit = Double.parseDouble(digitStr);
+                numbers.add(digit);
+                
+                currIndex = chIndex + 1;
+            } while (currIndex < len || chIndex >= 0);
+
+            String last = str.substring(currIndex);
+            last.trim();
+            numbers.add(Double.parseDouble(last));
+
+            ArrayList<ArrayList> numAndChar = new ArrayList<>();
+            numAndChar.add(numbers);
+            numAndChar.add(characters);
+
+            return numAndChar;
+
+        } catch (NumberFormatException e) {
+            throw new NumberFormatException("Invalid Number");
+        } catch (NullPointerException e){
+            throw new NullPointerException("Invalid Format: There Is No Number Before a Character");
+        }
     }
-    
+
+    public int getIndexOfCh(String str, int fromIndex) {
+        char ch;
+        do {
+            ch = str.charAt(fromIndex++);
+        } while (Character.isDigit(ch) || Character.isSpaceChar(ch) || ch == '.');
+
+        return fromIndex;
+    }
 }
