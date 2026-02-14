@@ -4,16 +4,16 @@ public class Calculator {
 
     Calculator(){}
 
-    public int add(){
+    public int add(double... numbers){
         return 1;
     }
-    public int subtract(){
+    public int subtract(double... numbers){
         return 1;
     }
-    public int multiply(){
+    public int multiply(double... numbers){
         return 1;
     }
-    public int divide(){
+    public int divide(double... numbers){
         return 1;
     }
 }
