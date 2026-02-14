@@ -6,7 +6,9 @@ public class TestClasses {
     public static void main(String[] args) {
         InputParser parser = new InputParser();
         InputValidator validator = new InputValidator();
-        parser.parseInput(getInput());
+        History calculationHistory = new History();
+        String userInput = getInput();
+        parser.parseInput(userInput);
 
         double[] numbers = parser.getNumbers();
         char[] characters = parser.getCharacters();
@@ -26,6 +28,8 @@ public class TestClasses {
         for (char op : characters) {
             System.out.println(op);
         }
+        calculationHistory.addToHistory(userInput + " = ");
+
     }
 
     public static String getInput() {
