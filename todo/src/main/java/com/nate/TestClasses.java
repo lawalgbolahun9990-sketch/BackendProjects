@@ -11,11 +11,16 @@ public class TestClasses {
         double[] numbers = parser.getNumbers();
         char[] characters = parser.getCharacters();
 
+    if (!validator.hasValidCharacters(characters, "[+*/-]")) {
+            System.err.println("Invalid Operator");
+            return;
+        }
+
         for (double num : numbers) {
             if (validator.isFraction(num)) {
                 System.out.println(num);
             } else {
-                System.out.println((long)num);
+                System.out.println((long) num);
             }
         }
         for (char op : characters) {
