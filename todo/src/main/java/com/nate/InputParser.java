@@ -1,30 +1,43 @@
 // Takes a String of nubers ans characters and separate  them into arrays of their type
 package main.java.com.nate;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
 
 public class InputParser {
-    String str;
+    private ArrayList<Double> numbers = new ArrayList<>();
+    private ArrayList<Character> characters = new ArrayList<>();
 
-    InputParser(String str) {
-        this.str = str;
+    InputParser(){}
+
+    // convert number to a simpler data type
+    public double[] getNumbers(){
+        int index = 0;
+        double[] numArr = new double[numbers.size()];
+        for (double num : numbers) {
+            numArr[index++] = num;
+        }
+        return numArr;
     }
-
+    // comvert characters to a simpler data type
+    public char[] getCharacters(){
+        int index = 0;
+        char[] chArr = new char[characters.size()];
+        for (char ch : characters) {
+            chArr[index++] = ch;
+        }
+        return chArr;
+    }
     // Converts a given string into an array of number and character type
     // The relationship between a number and a character is such that
     // a number muct come before a character except at last index
-    public ArrayList<ArrayList> parseInput() {
-        ArrayList<Double> numbers = new ArrayList<>();
-        ArrayList<Character> characters = new ArrayList<>();
+
+    public void parseInput(String str) {
+        clearStream();
+        str.trim();
 
         int currIndex = 0;
         int chIndex = currIndex;
         int len = str.length();
-        str.trim();
 
         // 
         try {
@@ -38,8 +51,8 @@ public class InputParser {
                         currIndex = chIndex + 1;
                         continue;
                     }
-                    double d = Double.parseDouble(str.substring(currIndex, chIndex));
-                    numbers.add(d);
+
+                    numbers.add(Double.parseDouble(str.substring(currIndex, chIndex)));
                     currIndex = chIndex + 1;
                     continue;
                 }
@@ -59,20 +72,14 @@ public class InputParser {
                 currIndex = (chIndex >= 0) ? chIndex + 1 : currIndex + 1;
             } while (currIndex < len && chIndex >= 0);
 
-            String last = str.substring(currIndex);
-            last.trim();
-            numbers.add(Double.parseDouble(last));
-
-            ArrayList<ArrayList> numAndChar = new ArrayList<>();
-            numAndChar.add(numbers);
-            numAndChar.add(characters);
-
-            return numAndChar;
+            numbers.add(Double.parseDouble(str.substring(currIndex)));
 
         } catch (NumberFormatException e) {
-            throw new NumberFormatException("Invalid Number");
+            clearStream();
+            throw new NumberFormatException("Invalid String");
         } catch (NullPointerException e){
-            throw new NullPointerException("Invalid Format: There Is No Number Before a Character");
+            clearStream();
+            throw new NullPointerException("Empty String");
         }
     }
 
@@ -83,7 +90,11 @@ public class InputParser {
             if (fromIndex > len) return -1;
             ch = str.charAt(fromIndex++);
         } while (Character.isDigit(ch) || Character.isSpaceChar(ch) || ch == '.');
-        
+
         return fromIndex - 1;
+    }
+    public void clearStream(){
+        numbers.clear();;
+        characters.clear();
     }
 }

@@ -1,13 +1,18 @@
 package main.java.com.nate;
 
-import java.util.ArrayList;
-
 public class TestCalculator {
     public static void main(String[] args) {
-        InputParser parser = new InputParser(".22 + 22 ");
+        InputParser parser = new InputParser();
+        parser.parseInput("2 + 2");
 
-        ArrayList<ArrayList> expressions = parser.parseInput();
+        double[] numbers = parser.getNumbers();
+        char[] characters = parser.getCharacters();
 
-        System.out.println(expressions.get(0).get(0));
+            for (double num : numbers) {
+                System.out.println(num);
+            }
+            for (char op : characters) {
+                System.out.println(op);
+            }
     }
 }
