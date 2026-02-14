@@ -10,24 +10,6 @@ public class InputParser {
 
     InputParser(){}
 
-    // convert number to a simpler data type
-    public double[] getNumbers(){
-        int index = 0;
-        double[] numArr = new double[numbers.size()];
-        for (double num : numbers) {
-            numArr[index++] = num;
-        }
-        return numArr;
-    }
-    // comvert characters to a simpler data type
-    public char[] getCharacters(){
-        int index = 0;
-        char[] chArr = new char[characters.size()];
-        for (char ch : characters) {
-            chArr[index++] = ch;
-        }
-        return chArr;
-    }
     // Converts a given string into an array of number and character type
     // The relationship between a number and a character is such that
     // a number muct come before a character except at last index
@@ -82,7 +64,24 @@ public class InputParser {
             throw new InputMismatchException("Empty String");
         }
     }
-
+    // convert number to a simpler data type
+    public double[] getNumbers(){
+        int index = 0;
+        double[] numArr = new double[numbers.size()];
+        for (double num : numbers) {
+            numArr[index++] = num;
+        }
+        return numArr;
+    }
+    // comvert characters to a simpler data type
+    public char[] getCharacters(){
+        int index = 0;
+        char[] chArr = new char[characters.size()];
+        for (char ch : characters) {
+            chArr[index++] = ch;
+        }
+        return chArr;
+    }
     public int getIndexOfCh(String str, int fromIndex) {
         char ch;
         int len = str.length() - 1;
