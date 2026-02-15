@@ -1,13 +1,11 @@
-package main.java.com.nate;
+// stores past calculations in a directory based on their dates
+// TODO: store history in a csv file
+package com.nate;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.sql.Time;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.Scanner;
+import java.util.Date;;
 
 public class History {
 
@@ -28,6 +26,12 @@ public class History {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+    public void clearHistory(){
+        if(historyDir.exists())
+            historyDir.delete();
+
+        //historyDir.mkdir();
     }
 
     // Converts the ':' in Date's toString Method tp '-'

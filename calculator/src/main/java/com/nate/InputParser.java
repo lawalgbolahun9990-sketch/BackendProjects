@@ -1,5 +1,5 @@
 // Takes a String of nubers and characters and separate them into an array of their type
-package main.java.com.nate;
+package com.nate;
 
 import java.util.ArrayList;
 import java.util.InputMismatchException;

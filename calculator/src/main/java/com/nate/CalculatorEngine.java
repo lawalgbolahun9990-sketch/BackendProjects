@@ -1,4 +1,4 @@
-package main.java.com.nate;
+package com.nate;
 
 public class CalculatorEngine {
     double[] numbers;

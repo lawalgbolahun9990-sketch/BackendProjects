@@ -1,5 +1,5 @@
 // organizes expressions in a defined order
-package main.java.com.nate;
+package com.nate;
 
 public class Organizer {
     int[] numbers;
