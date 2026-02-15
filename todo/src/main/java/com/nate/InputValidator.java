@@ -18,9 +18,10 @@ public class InputValidator {
         // casting the double to the long return exactly max long
         // accepted numbers are below (maxLong - 1)
         for (double d : numbers) {
-            if ((long)number > Long.MAX_VALUE - 1)
+            if ((long)d > Long.MAX_VALUE - 1)
                 return false;
         }
+        return true;
     }
     public boolean isFraction(double num){
         if (num - (long)num > 0)

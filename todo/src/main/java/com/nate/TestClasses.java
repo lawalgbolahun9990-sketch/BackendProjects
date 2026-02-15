@@ -13,7 +13,9 @@ public class TestClasses {
         double[] numbers = parser.getNumbers();
         char[] characters = parser.getCharacters();
 
-    if (!validator.hasValidCharacters(characters, "[+*/-]")) {
+        Organizer.orderByPedmas(numbers, characters);
+
+        if (!validator.hasValidCharacters(characters, "[+*/-]")) {
             System.err.println("Invalid Operator");
             return;
         }
