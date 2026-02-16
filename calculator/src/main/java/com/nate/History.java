@@ -9,7 +9,7 @@ import java.util.Date;;
 
 public class History {
 
-    private File historyDir = new File("History");
+    private File historyDir = new File("BackendProjects\\calculator\\src\\main\\java\\com\\nate\\HistoryStorage");
 
     History() {
         if (!historyDir.exists())

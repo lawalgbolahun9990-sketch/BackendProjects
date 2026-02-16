@@ -24,7 +24,7 @@ public class Operations {
             case '*': return multiply(n1, n2);
             case '/': return divide(n1, n2);
         
-            default: throw new IllegalArgumentException("Character not supported");
+            default: throw new IllegalArgumentException("Operator not supported");
         }
     }
     // returns a regex so that it can be used directly
