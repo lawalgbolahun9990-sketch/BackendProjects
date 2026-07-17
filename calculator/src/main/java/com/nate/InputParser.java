@@ -88,7 +88,7 @@ public class InputParser {
         do {
             if (fromIndex > len) return -1;
             ch = str.charAt(fromIndex++);
-        } while (Character.isDigit(ch) || Character.isSpaceChar(ch) || ch == '.');
+        } while (Character.isDigit(ch) || Character.isWhitespace(ch) || ch == '.');
 
         return fromIndex - 1;
     }

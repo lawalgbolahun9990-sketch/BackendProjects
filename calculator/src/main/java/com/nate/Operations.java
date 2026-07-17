@@ -1,7 +1,7 @@
 package com.nate;
 
 public class Operations {
-    String avaliableOperations = "+*/-";// minus operator must be at start or end
+    String avaliableOperations = "+*/-";// minus operator must be at start or end in this string pattern because of regex design
 
     Operations(){}
 
